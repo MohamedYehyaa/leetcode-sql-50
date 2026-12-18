@@ -1,0 +1,21 @@
+-- Problem: Immediate Food Delivery II (LeetCode 1174)
+-- Link: https://leetcode.com/problems/immediate-food-delivery-ii/
+-- Dialect: T-SQL (MS SQL Server)
+-- Approach: Use ROW_NUMBER() per customer to isolate the first order,
+-- then compute the percentage of immediate deliveries using DECIMAL precision.
+
+SELECT
+    CAST(SUM(status) * 100.0 / COUNT(*) AS DECIMAL(10, 2)) AS immediate_percentage
+FROM (
+    SELECT
+        CASE
+            WHEN order_date = customer_pref_delivery_date THEN 1
+            ELSE 0
+        END AS status,
+        ROW_NUMBER() OVER (
+            PARTITION BY customer_id
+            ORDER BY order_date, delivery_id
+        ) AS rn
+    FROM Delivery
+) AS first_orders
+WHERE rn = 1;
