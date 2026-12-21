@@ -1,10 +1,11 @@
 # LeetCode SQL 50 — Selected T-SQL Solutions
 
-After completing the **LeetCode SQL 50** study plan using **SQL Server (T-SQL)**, I curated **10 problems** from the list that required deeper query logic, edge-case handling, or multi-step aggregations rather than basic filtering.
+After completing the **LeetCode SQL 50** study plan using **SQL Server (T-SQL)**, I curated **12 problems** from the list that required deeper query logic, edge-case handling, or multi-step aggregations rather than basic filtering.
 
-## Why These 10 Problems?
+## Why These 12 Problems?
 Instead of uploading 50 routine queries, this repository focuses on problems involving:
 - **Window Functions:** Rolling frames (`ROWS` vs. `RANGE`), ranking (`DENSE_RANK`), and row numbering.
+- **Joins & Aggregations:** `CROSS JOIN` combinations, weighted averages, and multi-step `GROUP BY`.
 - **String & Collation Rules:** Case-sensitive pattern matching using `COLLATE` (`Latin1_General_CS_AS`).
 - **Multi-Step Logic:** CTEs, self-joins, conditional aggregation, and date-based filtering.
 
@@ -13,6 +14,8 @@ Instead of uploading 50 routine queries, this repository focuses on problems inv
 | # | Problem | Key Concepts | Solution |
 | :--- | :--- | :--- | :--- |
 | 1174 | Immediate Food Delivery II | First-Order Filtering, Conditional Aggregation | [1174. Immediate Food Delivery II](./1174.%20Immediate%20Food%20Delivery%20II) |
+| 1280 | Students and Examinations | `CROSS JOIN`, `LEFT JOIN`, `COUNT()` | [1280_students_and_examinations.sql](./1280_students_and_examinations.sql) |
+| 1251 | Average Selling Price | Weighted Average, Date-Range Join, `COALESCE` | [average_selling_price.sql](./average_selling_price.sql) |
 | 1907 | Count Salary Categories | Conditional Bucketing, `UNION` / `LEFT JOIN` | [count_salary_categories.sql](./count_salary_categories.sql) |
 | 196 | Delete Duplicate Emails | Self-Join / `ROW_NUMBER` Deduplication | [delete_duplicate_emails.sql](./delete_duplicate_emails.sql) |
 | 185 | Department Top Three Salaries | `DENSE_RANK()`, `PARTITION BY` | [department_top_three_salaries.sql](./department_top_three_salaries.sql) |
